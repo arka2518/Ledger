@@ -1,0 +1,54 @@
+---
+config:
+  layout: elk
+---
+flowchart TD
+    A([Scan a bill]) --> B[Select or upload invoice]
+    B --> C{Valid file?}
+
+    C -->|No| D[Display validation error]
+    D --> B
+
+    C -->|Yes| E[Send invoice to FastAPI]
+    E --> F[Process invoice using AI]
+    F --> G{Extraction successful?}
+
+    G -->|No| H[Display extraction error]
+    H --> I{Retry?}
+    I -->|Yes| B
+    I -->|No| Z([Return to dashboard])
+
+    G -->|Yes| J[Extract structured invoice data]
+
+    J --> K[Validate extracted fields]
+    K --> L[Highlight missing or inconsistent fields]
+    L --> M[Display extraction preview]
+
+    M --> N{User confirms accuracy?}
+    N -->|No| O[Manually correct information]
+    O --> M
+
+    N -->|Yes| P[Validate confirmed data]
+    P --> Q{Data valid?}
+    Q -->|No| M
+
+    Q -->|Yes| R[Save invoice and transaction]
+    R --> S{Database write successful?}
+    S -->|No| T[Display error and retain corrections]
+    T --> P
+
+    S -->|Yes| U[(Neon PostgreSQL)]
+    U --> V[Update expenses and analytics]
+    V --> W[Display confirmation]
+    W --> Z
+
+    classDef default fill:#ECDFCC,stroke:#697565,color:#181C14
+    classDef terminal fill:#181C14,stroke:#181C14,color:#ECDFCC
+    classDef decision fill:#3C3D37,stroke:#697565,color:#ECDFCC
+    classDef database fill:#697565,stroke:#3C3D37,color:#FFFFFF
+    classDef error fill:#F4ECDF,stroke:#A65E4D,color:#A65E4D
+
+    class A,Z terminal
+    class C,G,I,N,Q,S decision
+    class U database
+    class D,H,T error
