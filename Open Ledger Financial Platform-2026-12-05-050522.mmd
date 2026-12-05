@@ -1,0 +1,35 @@
+---
+config:
+  layout: elk
+---
+flowchart TB
+    A(["Open AI Assistant"]) --> B["Enter financial question"]
+    B --> C["Authenticate request"]
+    C --> D["Identify user intent"]
+    D --> E{"Financial data required?"}
+    E -- Yes --> F["Identify relevant financial records"]
+    F --> G[("Neon PostgreSQL")]
+    G --> H["Retrieve user-specific verified data"]
+    H --> I["Calculate required financial metrics"]
+    I --> J["Construct contextual prompt"]
+    E -- No --> J
+    J --> K["Send request to LLM"]
+    K --> L{"Response successful?"}
+    L -- No --> M["Display error or retry option"]
+    M --> B
+    L -- Yes --> N["Return financial explanation"]
+    N --> O["Display response"]
+    O --> P{"Ask another question?"}
+    P -- Yes --> B
+    P -- No --> Q(["Return to dashboard"])
+
+     A:::terminal
+     E:::decision
+     G:::database
+     L:::decision
+     P:::decision
+     Q:::terminal
+    classDef default fill:#ECDFCC,stroke:#697565,color:#181C14
+    classDef terminal fill:#181C14,stroke:#181C14,color:#ECDFCC
+    classDef decision fill:#3C3D37,stroke:#697565,color:#ECDFCC
+    classDef database fill:#697565,stroke:#3C3D37,color:#FFFFFF
