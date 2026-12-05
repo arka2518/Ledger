@@ -1,0 +1,56 @@
+flowchart TD
+    A([Open Ledger]) --> B{Authenticated?}
+    B -->|No| C[Sign in / Create account]
+    C --> D{Authentication successful?}
+    D -->|No| C
+    D -->|Yes| E
+    B -->|Yes| E[Overview Dashboard]
+
+    E --> F{Select feature}
+
+    F --> G[Scan a bill]
+    F --> H[Transactions]
+    F --> I[Insights]
+    F --> J[AI Assistant]
+    F --> K[Settings]
+
+    G --> L[Upload invoice]
+    L --> M[AI extraction]
+    M --> N[Review extracted information]
+    N --> O{Information correct?}
+    O -->|No| P[Correct inaccurate fields]
+    P --> N
+    O -->|Yes| Q[Confirm transaction]
+    Q --> R[(Neon PostgreSQL)]
+    R --> S[Refresh financial data]
+    S --> E
+
+    H --> T[View, search or filter transactions]
+    T --> U[Edit, delete or export records]
+    U --> E
+
+    I --> V[View spending analysis]
+    V --> W[Categories, trends and budgets]
+    W --> E
+
+    J --> X[Ask a financial question]
+    X --> Y[Retrieve relevant verified data]
+    Y --> Z[Generate AI response]
+    Z --> E
+
+    K --> AA[Manage preferences and budget]
+    AA --> E
+
+    E --> AB[Sign out]
+    AB --> AC([End session])
+
+    classDef default fill:#ECDFCC,stroke:#697565,color:#181C14
+    classDef terminal fill:#181C14,stroke:#181C14,color:#ECDFCC
+    classDef decision fill:#3C3D37,stroke:#697565,color:#ECDFCC
+    classDef database fill:#697565,stroke:#3C3D37,color:#FFFFFF
+    classDef feature fill:#697565,stroke:#3C3D37,color:#FFFFFF
+
+    class A,AC terminal
+    class B,D,F,O decision
+    class R database
+    class G,H,I,J,K feature
